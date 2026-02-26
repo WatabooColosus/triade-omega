@@ -6,6 +6,8 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import AdminDaemon from "./pages/AdminDaemon";
+import MetricsDashboard from "./components/MetricsDashboard";
+import InvitacionIA from "./pages/InvitacionIA";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -13,6 +15,8 @@ function Router() {
     <Switch>
       <Route path={"/"} component={Home} />
       <Route path={"/admin/daemon"} component={AdminDaemon} />
+      <Route path={"/metrics"} component={() => <MetricsDashboard />} />
+      <Route path={"/invitacion-ia"} component={InvitacionIA} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
