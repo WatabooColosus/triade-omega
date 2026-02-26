@@ -7,12 +7,16 @@ import { webhooksRouter } from "./webhooks-router";
 import { activationRouter } from "./activation-router";
 import { liveConversationsRouter } from "./live-conversations-router";
 import { manusRouter } from "./manus-router";
+import { daemonControlRouter } from "./daemon-control-router";
+import { auditCertificateRouter } from "./audit-certificate-router";
 
 export const appRouter = router({
   system: systemRouter,
   activation: activationRouter,
   live: liveConversationsRouter,
   manus: manusRouter,
+  daemonControl: daemonControlRouter,
+  auditCertificate: auditCertificateRouter,
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),
     logout: publicProcedure.mutation(({ ctx }) => {

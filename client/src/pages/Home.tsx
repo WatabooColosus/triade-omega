@@ -8,6 +8,7 @@ import TriadeExternalViewer from "@/components/TriadeExternalViewer";
 import LiveDashboard from "@/components/LiveDashboard";
 import RealTimeConversationDashboard from "@/components/RealTimeConversationDashboard";
 import ManusDashboard from "@/components/ManusDashboard";
+import AuditCertificateViewer from "@/components/AuditCertificateViewer";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
 
@@ -154,10 +155,14 @@ export default function Home() {
       <section className="py-24 px-4 bg-background/50">
         <div className="container max-w-6xl">
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-            <TabsList className="grid w-full grid-cols-5 mb-12">
+            <TabsList className="grid w-full grid-cols-6 mb-12">
               <TabsTrigger value="manus" className="flex items-center gap-2">
                 <Brain className="h-4 w-4" />
                 <span className="hidden sm:inline">Manus</span>
+              </TabsTrigger>
+              <TabsTrigger value="audit" className="flex items-center gap-2">
+                <Globe className="h-4 w-4" />
+                <span className="hidden sm:inline">Auditoría</span>
               </TabsTrigger>
               <TabsTrigger value="architecture" className="flex items-center gap-2">
                 <Zap className="h-4 w-4" />
@@ -207,6 +212,11 @@ export default function Home() {
                 </div>
                 <ManusDashboard />
               </div>
+            </TabsContent>
+
+            {/* Audit Tab */}
+            <TabsContent value="audit" className="space-y-8">
+              <AuditCertificateViewer />
             </TabsContent>
 
             {/* Architecture Tab */}

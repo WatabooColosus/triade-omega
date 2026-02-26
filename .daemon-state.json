@@ -1,0 +1,9 @@
+{
+  "isRunning": true,
+  "isPaused": false,
+  "cycleCount": 0,
+  "lastCycleTime": "2026-02-26T18:56:35.341Z",
+  "cycleInterval": 30000,
+  "logBuffer": [],
+  "maxLogLines": 100
+}
