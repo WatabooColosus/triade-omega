@@ -9,6 +9,7 @@ import { liveConversationsRouter } from "./live-conversations-router";
 import { manusRouter } from "./manus-router";
 import { daemonControlRouter } from "./daemon-control-router";
 import { auditCertificateRouter } from "./audit-certificate-router";
+import { aiLearningRouter } from "./ai-learning-router";
 
 export const appRouter = router({
   system: systemRouter,
@@ -17,6 +18,7 @@ export const appRouter = router({
   manus: manusRouter,
   daemonControl: daemonControlRouter,
   auditCertificate: auditCertificateRouter,
+  aiLearning: aiLearningRouter,
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),
     logout: publicProcedure.mutation(({ ctx }) => {
