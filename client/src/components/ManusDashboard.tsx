@@ -307,19 +307,19 @@ export default function ManusDashboard() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div>
               <p className="text-xs text-muted-foreground mb-1">Eventos de Aprendizaje</p>
-              <p className="text-2xl font-bold text-green-400">{learningStats.stats.totalLearningEvents}</p>
+              <p className="text-2xl font-bold text-green-400">{learningStats.stats.totalEvents}</p>
             </div>
             <div>
               <p className="text-xs text-muted-foreground mb-1">Ganancia Promedio</p>
-              <p className="text-2xl font-bold text-green-400">+{learningStats.stats.avgCoherenceGain.toFixed(1)}%</p>
+              <p className="text-2xl font-bold text-green-400">+{learningStats.stats.averageGain.toFixed(1)}%</p>
             </div>
             <div>
               <p className="text-xs text-muted-foreground mb-1">Alineación Ética</p>
-              <p className="text-2xl font-bold text-green-400">{learningStats.stats.avgEthicalAlignment.toFixed(0)}%</p>
+              <p className="text-2xl font-bold text-green-400">{learningStats.stats.ethicalAlignment.toFixed(0)}%</p>
             </div>
             <div>
               <p className="text-xs text-muted-foreground mb-1">Colaboración</p>
-              <p className="text-2xl font-bold text-green-400">{learningStats.stats.avgCollaborationScore.toFixed(0)}%</p>
+              <p className="text-2xl font-bold text-green-400">{learningStats.stats.collaborationScore.toFixed(0)}%</p>
             </div>
           </div>
         </Card>
@@ -365,8 +365,7 @@ export default function ManusDashboard() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div>
               <p className="text-xs text-muted-foreground mb-1">Coherencia</p>
-              <p className="text-lg font-bold text-primary">{profile.profile.coherenceScore.toFixed(1)}%</p>
-            </div>
+              <p className="text-2xl font-bold text-cyan-400">{profile.profile.coherence.toFixed(1)}%</p>           </div>
             <div>
               <p className="text-xs text-muted-foreground mb-1">Ética</p>
               <p className="text-lg font-bold text-pink-400">{profile.profile.ethicalAlignment.toFixed(1)}%</p>

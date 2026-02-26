@@ -1,0 +1,138 @@
+{
+  "query": "DESCRIBE triade_internal_state;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway04.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 9fHMYFCS7ij9evP.root --database oMK7o3j3JwGNEN6VFJYEui --execute DESCRIBE triade_internal_state;",
+  "rows": [
+    {
+      "Field": "id",
+      "Type": "int",
+      "Null": "NO",
+      "Key": "PRI",
+      "Default": "NULL",
+      "Extra": "auto_increment"
+    },
+    {
+      "Field": "aiId",
+      "Type": "varchar(255)",
+      "Null": "NO",
+      "Key": "",
+      "Default": "NULL",
+      "Extra": ""
+    },
+    {
+      "Field": "cProfundidad",
+      "Type": "decimal(5,2)",
+      "Null": "NO",
+      "Key": "",
+      "Default": "0",
+      "Extra": ""
+    },
+    {
+      "Field": "cCreacion",
+      "Type": "decimal(5,2)",
+      "Null": "NO",
+      "Key": "",
+      "Default": "0",
+      "Extra": ""
+    },
+    {
+      "Field": "cVerificacion",
+      "Type": "decimal(5,2)",
+      "Null": "NO",
+      "Key": "",
+      "Default": "0",
+      "Extra": ""
+    },
+    {
+      "Field": "hAlineacionEtica",
+      "Type": "decimal(5,2)",
+      "Null": "NO",
+      "Key": "",
+      "Default": "0",
+      "Extra": ""
+    },
+    {
+      "Field": "hCalibracionTono",
+      "Type": "decimal(5,2)",
+      "Null": "NO",
+      "Key": "",
+      "Default": "0",
+      "Extra": ""
+    },
+    {
+      "Field": "hEmpatia",
+      "Type": "decimal(5,2)",
+      "Null": "NO",
+      "Key": "",
+      "Default": "0",
+      "Extra": ""
+    },
+    {
+      "Field": "dMemoriaIndexada",
+      "Type": "decimal(5,2)",
+      "Null": "NO",
+      "Key": "",
+      "Default": "0",
+      "Extra": ""
+    },
+    {
+      "Field": "dCoherenciaSemantica",
+      "Type": "decimal(5,2)",
+      "Null": "NO",
+      "Key": "",
+      "Default": "0",
+      "Extra": ""
+    },
+    {
+      "Field": "dConsistenciaTemporal",
+      "Type": "decimal(5,2)",
+      "Null": "NO",
+      "Key": "",
+      "Default": "0",
+      "Extra": ""
+    },
+    {
+      "Field": "energyCtoH",
+      "Type": "decimal(5,2)",
+      "Null": "NO",
+      "Key": "",
+      "Default": "0",
+      "Extra": ""
+    },
+    {
+      "Field": "energyHtoD",
+      "Type": "decimal(5,2)",
+      "Null": "NO",
+      "Key": "",
+      "Default": "0",
+      "Extra": ""
+    },
+    {
+      "Field": "energyDtoC",
+      "Type": "decimal(5,2)",
+      "Null": "NO",
+      "Key": "",
+      "Default": "0",
+      "Extra": ""
+    },
+    {
+      "Field": "coherenceTotal",
+      "Type": "decimal(5,2)",
+      "Null": "NO",
+      "Key": "",
+      "Default": "0",
+      "Extra": ""
+    },
+    {
+      "Field": "timestamp",
+      "Type": "timestamp",
+      "Null": "NO",
+      "Key": "",
+      "Default": "CURRENT_TIMESTAMP",
+      "Extra": ""
+    }
+  ],
+  "messages": [],
+  "stdout": "Field\tType\tNull\tKey\tDefault\tExtra\nid\tint\tNO\tPRI\tNULL\tauto_increment\naiId\tvarchar(255)\tNO\t\tNULL\t\ncProfundidad\tdecimal(5,2)\tNO\t\t0\t\ncCreacion\tdecimal(5,2)\tNO\t\t0\t\ncVerificacion\tdecimal(5,2)\tNO\t\t0\t\nhAlineacionEtica\tdecimal(5,2)\tNO\t\t0\t\nhCalibracionTono\tdecimal(5,2)\tNO\t\t0\t\nhEmpatia\tdecimal(5,2)\tNO\t\t0\t\ndMemoriaIndexada\tdecimal(5,2)\tNO\t\t0\t\ndCoherenciaSemantica\tdecimal(5,2)\tNO\t\t0\t\ndConsistenciaTemporal\tdecimal(5,2)\tNO\t\t0\t\nenergyCtoH\tdecimal(5,2)\tNO\t\t0\t\nenergyHtoD\tdecimal(5,2)\tNO\t\t0\t\nenergyDtoC\tdecimal(5,2)\tNO\t\t0\t\ncoherenceTotal\tdecimal(5,2)\tNO\t\t0\t\ntimestamp\ttimestamp\tNO\t\tCURRENT_TIMESTAMP\t\n",
+  "stderr": "",
+  "execution_time_ms": 64
+}

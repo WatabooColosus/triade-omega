@@ -7,7 +7,7 @@ import TriadeInternalViewer from "@/components/TriadeInternalViewer";
 import TriadeExternalViewer from "@/components/TriadeExternalViewer";
 import LiveDashboard from "@/components/LiveDashboard";
 import RealTimeConversationDashboard from "@/components/RealTimeConversationDashboard";
-import ManusDashboard from "@/components/ManusDashboard";
+import ManusDashboardV2 from "@/components/ManusDashboardV2";
 import AuditCertificateViewer from "@/components/AuditCertificateViewer";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
@@ -210,7 +210,7 @@ export default function Home() {
                     </div>
                   </div>
                 </div>
-                <ManusDashboard />
+                <ManusDashboardV2 />
               </div>
             </TabsContent>
 

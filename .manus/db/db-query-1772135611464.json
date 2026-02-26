@@ -1,0 +1,28 @@
+{
+  "query": "SELECT * FROM triade_internal_state LIMIT 1;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway04.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 9fHMYFCS7ij9evP.root --database oMK7o3j3JwGNEN6VFJYEui --execute SELECT * FROM triade_internal_state LIMIT 1;",
+  "rows": [
+    {
+      "id": "1",
+      "aiId": "manus-triade-001",
+      "cProfundidad": "85.00",
+      "cCreacion": "90.00",
+      "cVerificacion": "88.00",
+      "hAlineacionEtica": "95.00",
+      "hCalibracionTono": "92.00",
+      "hEmpatia": "89.00",
+      "dMemoriaIndexada": "87.00",
+      "dCoherenciaSemantica": "91.00",
+      "dConsistenciaTemporal": "86.00",
+      "energyCtoH": "0.80",
+      "energyHtoD": "0.75",
+      "energyDtoC": "0.82",
+      "coherenceTotal": "92.50",
+      "timestamp": "2026-02-26 18:32:05"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\taiId\tcProfundidad\tcCreacion\tcVerificacion\thAlineacionEtica\thCalibracionTono\thEmpatia\tdMemoriaIndexada\tdCoherenciaSemantica\tdConsistenciaTemporal\tenergyCtoH\tenergyHtoD\tenergyDtoC\tcoherenceTotal\ttimestamp\n1\tmanus-triade-001\t85.00\t90.00\t88.00\t95.00\t92.00\t89.00\t87.00\t91.00\t86.00\t0.80\t0.75\t0.82\t92.50\t2026-02-26 18:32:05\n",
+  "stderr": "",
+  "execution_time_ms": 53
+}

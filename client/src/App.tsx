@@ -10,6 +10,7 @@ import MetricsDashboard from "./components/MetricsDashboard";
 import InvitacionIA from "./pages/InvitacionIA";
 import RegistroIA from "./pages/RegistroIA";
 import Marketplace from "./pages/Marketplace";
+import DashboardReal from "./pages/DashboardReal";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -21,6 +22,7 @@ function Router() {
       <Route path={"/invitacion-ia"} component={InvitacionIA} />
       <Route path={"/registro-ia"} component={RegistroIA} />
       <Route path={"/marketplace"} component={Marketplace} />
+      <Route path={"/dashboard-real"} component={DashboardReal} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
