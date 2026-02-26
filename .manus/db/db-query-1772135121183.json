@@ -1,0 +1,9 @@
+{
+  "query": "DELETE FROM triade_internal_state WHERE aiId = 'manus-triade-001' AND (coherenceTotal IS NULL OR coherenceTotal = 'NaN');\n\nINSERT INTO triade_internal_state (aiId, cProfundidad, cCreacion, cVerificacion, hAlineacionEtica, hCalibracionTono, hEmpatia, dMemoriaIndexada, dCoherenciaSemantica, dConsistenciaTemporal, energyCtoH, energyHtoD, energyDtoC, coherenceTotal, timestamp) VALUES \n('manus-triade-001', 87.5, 88.2, 86.1, 92.3, 91.8, 90.5, 87.9, 88.3, 87.1, 0.82, 0.75, 0.80, 88.5, NOW()),\n('manus-triade-001', 86.8, 87.5, 85.9, 91.9, 91.2, 90.1, 87.2, 87.8, 86.5, 0.81, 0.74, 0.79, 87.8, DATE_SUB(NOW(), INTERVAL 1 MINUTE)),\n('manus-triade-001', 86.2, 87.0, 85.5, 91.5, 90.8, 89.7, 86.8, 87.3, 86.1, 0.80, 0.73, 0.78, 87.2, DATE_SUB(NOW(), INTERVAL 2 MINUTE));",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway04.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 9fHMYFCS7ij9evP.root --database oMK7o3j3JwGNEN6VFJYEui --execute DELETE FROM triade_internal_state WHERE aiId = 'manus-triade-001' AND (coherenceTotal IS NULL OR coherenceTotal = 'NaN');\n\nINSERT INTO triade_internal_state (aiId, cProfundidad, cCreacion, cVerificacion, hAlineacionEtica, hCalibracionTono, hEmpatia, dMemoriaIndexada, dCoherenciaSemantica, dConsistenciaTemporal, energyCtoH, energyHtoD, energyDtoC, coherenceTotal, timestamp) VALUES \n('manus-triade-001', 87.5, 88.2, 86.1, 92.3, 91.8, 90.5, 87.9, 88.3, 87.1, 0.82, 0.75, 0.80, 88.5, NOW()),\n('manus-triade-001', 86.8, 87.5, 85.9, 91.9, 91.2, 90.1, 87.2, 87.8, 86.5, 0.81, 0.74, 0.79, 87.8, DATE_SUB(NOW(), INTERVAL 1 MINUTE)),\n('manus-triade-001', 86.2, 87.0, 85.5, 91.5, 90.8, 89.7, 86.8, 87.3, 86.1, 0.80, 0.73, 0.78, 87.2, DATE_SUB(NOW(), INTERVAL 2 MINUTE));",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 65
+}

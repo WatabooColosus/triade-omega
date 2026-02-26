@@ -10,6 +10,7 @@ import { manusRouter } from "./manus-router";
 import { daemonControlRouter } from "./daemon-control-router";
 import { auditCertificateRouter } from "./audit-certificate-router";
 import { aiLearningRouter } from "./ai-learning-router";
+import { iaRegistrationRouter } from "./ia-registration-router";
 
 export const appRouter = router({
   system: systemRouter,
@@ -19,6 +20,7 @@ export const appRouter = router({
   daemonControl: daemonControlRouter,
   auditCertificate: auditCertificateRouter,
   aiLearning: aiLearningRouter,
+  iaRegistration: iaRegistrationRouter,
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),
     logout: publicProcedure.mutation(({ ctx }) => {
