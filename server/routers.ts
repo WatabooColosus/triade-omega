@@ -5,10 +5,12 @@ import { publicProcedure, router } from "./_core/trpc";
 import { triadeRouter } from "./triade-router";
 import { webhooksRouter } from "./webhooks-router";
 import { activationRouter } from "./activation-router";
+import { liveConversationsRouter } from "./live-conversations-router";
 
 export const appRouter = router({
   system: systemRouter,
   activation: activationRouter,
+  live: liveConversationsRouter,
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),
     logout: publicProcedure.mutation(({ ctx }) => {

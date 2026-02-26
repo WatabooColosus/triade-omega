@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import TriadeInternalViewer from "@/components/TriadeInternalViewer";
 import TriadeExternalViewer from "@/components/TriadeExternalViewer";
 import LiveDashboard from "@/components/LiveDashboard";
+import RealTimeConversationDashboard from "@/components/RealTimeConversationDashboard";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
 
@@ -293,7 +294,7 @@ export default function Home() {
                     <Zap className="h-5 w-5 text-green-400" />
                     Comunicación Inter-IA en Vivo
                   </h4>
-                  <LiveDashboard />
+                  <RealTimeConversationDashboard />
                 </div>
               </div>
             </TabsContent>
