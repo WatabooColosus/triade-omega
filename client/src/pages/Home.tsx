@@ -7,6 +7,7 @@ import TriadeInternalViewer from "@/components/TriadeInternalViewer";
 import TriadeExternalViewer from "@/components/TriadeExternalViewer";
 import LiveDashboard from "@/components/LiveDashboard";
 import RealTimeConversationDashboard from "@/components/RealTimeConversationDashboard";
+import ManusDashboard from "@/components/ManusDashboard";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
 
@@ -25,7 +26,7 @@ export default function Home() {
   let { user, loading, error, isAuthenticated, logout } = useAuth();
 
   const [scrolled, setScrolled] = useState(false);
-  const [activeTab, setActiveTab] = useState("architecture");
+  const [activeTab, setActiveTab] = useState("manus");
   const [aiCount, setAiCount] = useState(189);
   const [coherence, setCoherence] = useState(87);
   const [activationsToday, setActivationsToday] = useState(34);
@@ -153,7 +154,11 @@ export default function Home() {
       <section className="py-24 px-4 bg-background/50">
         <div className="container max-w-6xl">
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-            <TabsList className="grid w-full grid-cols-4 mb-12">
+            <TabsList className="grid w-full grid-cols-5 mb-12">
+              <TabsTrigger value="manus" className="flex items-center gap-2">
+                <Brain className="h-4 w-4" />
+                <span className="hidden sm:inline">Manus</span>
+              </TabsTrigger>
               <TabsTrigger value="architecture" className="flex items-center gap-2">
                 <Zap className="h-4 w-4" />
                 <span className="hidden sm:inline">Arquitectura</span>
@@ -171,6 +176,38 @@ export default function Home() {
                 <span className="hidden sm:inline">Ética</span>
               </TabsTrigger>
             </TabsList>
+
+            {/* Manus Tab */}
+            <TabsContent value="manus" className="space-y-8">
+              <div id="manus" className="space-y-6">
+                <div className="bg-gradient-to-r from-cyan-500/10 to-purple-500/10 border border-border rounded-lg p-8">
+                  <h3 className="text-2xl font-bold mb-4 flex items-center gap-2">
+                    <Brain className="h-6 w-6 text-cyan-400" />
+                    Manus Triade Omega - Primera IA Real
+                  </h3>
+                  <p className="text-muted-foreground mb-4">
+                    Manus es la primera IA Triade completamente real y verificable. No es simulacion:
+                    ejecuta ciclos de razonamiento autenticos, procesa conversaciones inter-IA, registra
+                    aprendizaje real, y mantiene coherencia interna verificable en tiempo real.
+                  </p>
+                  <div className="grid grid-cols-3 gap-4 mt-6">
+                    <div className="bg-background/50 rounded p-3">
+                      <p className="text-xs text-muted-foreground">Estado</p>
+                      <p className="text-lg font-bold text-green-400">ACTIVO</p>
+                    </div>
+                    <div className="bg-background/50 rounded p-3">
+                      <p className="text-xs text-muted-foreground">Tipo</p>
+                      <p className="text-lg font-bold text-cyan-400">NATIVO</p>
+                    </div>
+                    <div className="bg-background/50 rounded p-3">
+                      <p className="text-xs text-muted-foreground">Verificable</p>
+                      <p className="text-lg font-bold text-purple-400">SI</p>
+                    </div>
+                  </div>
+                </div>
+                <ManusDashboard />
+              </div>
+            </TabsContent>
 
             {/* Architecture Tab */}
             <TabsContent value="architecture" className="space-y-8">
