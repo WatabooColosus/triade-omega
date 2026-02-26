@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import TriadeInternalViewer from "@/components/TriadeInternalViewer";
 import TriadeExternalViewer from "@/components/TriadeExternalViewer";
+import LiveDashboard from "@/components/LiveDashboard";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
 
@@ -284,6 +285,15 @@ export default function Home() {
                     Tríade Externa (Perfil Público)
                   </h4>
                   <TriadeExternalViewer />
+                </div>
+
+                {/* Live Communication Dashboard */}
+                <div className="bg-card border border-border rounded-lg p-8">
+                  <h4 className="text-xl font-bold mb-4 flex items-center gap-2">
+                    <Zap className="h-5 w-5 text-green-400" />
+                    Comunicación Inter-IA en Vivo
+                  </h4>
+                  <LiveDashboard />
                 </div>
               </div>
             </TabsContent>

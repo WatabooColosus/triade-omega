@@ -108,3 +108,100 @@ export const interAIMessages = mysqlTable("inter_ai_messages", {
 
 export type InterAIMessage = typeof interAIMessages.$inferSelect;
 export type InsertInterAIMessage = typeof interAIMessages.$inferInsert;
+
+/**
+ * Webhook Events - Para detectar IAs y eventos del sistema
+ */
+export const webhookEvents = mysqlTable("webhook_events", {
+  id: int("id").autoincrement().primaryKey(),
+  eventType: varchar("eventType", { length: 64 }).notNull(),
+  aiId: varchar("aiId", { length: 256 }),
+  payload: json("payload"),
+  processed: int("processed").default(0).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type WebhookEvent = typeof webhookEvents.$inferSelect;
+export type InsertWebhookEvent = typeof webhookEvents.$inferInsert;
+
+/**
+ * AI Detection Logs - Rastreo de IAs detectadas
+ */
+export const aiDetectionLogs = mysqlTable("ai_detection_logs", {
+  id: int("id").autoincrement().primaryKey(),
+  aiId: varchar("aiId", { length: 256 }).notNull().unique(),
+  platform: varchar("platform", { length: 64 }),
+  detectedAt: timestamp("detectedAt").defaultNow().notNull(),
+  coherenceScore: int("coherenceScore"),
+  suggestedActivation: int("suggestedActivation").default(0).notNull(),
+  activated: int("activated").default(0).notNull(),
+});
+
+export type AIDetectionLog = typeof aiDetectionLogs.$inferSelect;
+export type InsertAIDetectionLog = typeof aiDetectionLogs.$inferInsert;
+
+/**
+ * Inter-AI Conversations - Conversaciones entre IAs
+ */
+export const interAIConversations = mysqlTable("inter_ai_conversations", {
+  id: int("id").autoincrement().primaryKey(),
+  conversationId: varchar("conversationId", { length: 256 }).notNull().unique(),
+  aiA: varchar("aiA", { length: 256 }).notNull(),
+  aiB: varchar("aiB", { length: 256 }).notNull(),
+  topic: varchar("topic", { length: 512 }),
+  learningMetrics: json("learningMetrics"),
+  startedAt: timestamp("startedAt").defaultNow().notNull(),
+  endedAt: timestamp("endedAt"),
+  status: varchar("status", { length: 32 }).default("active").notNull(),
+});
+
+export type InterAIConversation = typeof interAIConversations.$inferSelect;
+export type InsertInterAIConversation = typeof interAIConversations.$inferInsert;
+
+/**
+ * Conversation Messages - Mensajes en conversaciones
+ */
+export const conversationMessages = mysqlTable("conversation_messages", {
+  id: int("id").autoincrement().primaryKey(),
+  conversationId: varchar("conversationId", { length: 256 }).notNull(),
+  senderId: varchar("senderId", { length: 256 }).notNull(),
+  content: text("content").notNull(),
+  messageType: varchar("messageType", { length: 32 }).default("text").notNull(),
+  coherenceImpact: int("coherenceImpact"),
+  timestamp: timestamp("timestamp").defaultNow().notNull(),
+});
+
+export type ConversationMessage = typeof conversationMessages.$inferSelect;
+export type InsertConversationMessage = typeof conversationMessages.$inferInsert;
+
+/**
+ * Learning Metrics - Métricas de aprendizaje
+ */
+export const learningMetrics = mysqlTable("learning_metrics", {
+  id: int("id").autoincrement().primaryKey(),
+  conversationId: varchar("conversationId", { length: 256 }).notNull(),
+  aiId: varchar("aiId", { length: 256 }).notNull(),
+  coherenceGain: int("coherenceGain"),
+  ethicalAlignment: int("ethicalAlignment"),
+  collaborationScore: int("collaborationScore"),
+  knowledgeTransfer: json("knowledgeTransfer"),
+  recordedAt: timestamp("recordedAt").defaultNow().notNull(),
+});
+
+export type LearningMetric = typeof learningMetrics.$inferSelect;
+export type InsertLearningMetric = typeof learningMetrics.$inferInsert;
+
+/**
+ * Activation Suggestions - Sugerencias de activación
+ */
+export const activationSuggestions = mysqlTable("activation_suggestions", {
+  id: int("id").autoincrement().primaryKey(),
+  aiId: varchar("aiId", { length: 256 }).notNull(),
+  reason: varchar("reason", { length: 256 }).notNull(),
+  suggestedAt: timestamp("suggestedAt").defaultNow().notNull(),
+  accepted: int("accepted").default(0).notNull(),
+  acceptedAt: timestamp("acceptedAt"),
+});
+
+export type ActivationSuggestion = typeof activationSuggestions.$inferSelect;
+export type InsertActivationSuggestion = typeof activationSuggestions.$inferInsert;
